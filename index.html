@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Familia Peliche – Horarios Diciembre 2026 y 2027</title>
+  <title>Familia Peliche – Horarios Oficiales Diciembre 2026 y 2027</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
@@ -54,7 +54,7 @@
       text-align: center;
       margin: 15px auto 25px;
       padding: 14px 20px;
-      max-width: 700px;
+      max-width: 750px;
       background: linear-gradient(135deg, #eef2ff, #fdf2f8);
       border-radius: 16px;
       font-weight: 600;
@@ -101,13 +101,13 @@
 <div class="app">
   <header>
     <h1>Familia Peliche</h1>
-    <p>Horarios fijos de cuido · Diciembre 2026 y todo 2027</p>
+    <p>Horarios fijos sorteados · Diciembre 2026 y todo 2027</p>
   </header>
 
   <div class="info">
-    ✔ Cada fin de semana usa 4 personas distintas en orden fijo<br>
-    ✔ Ninguna persona se repite dos fines de semana seguidos<br>
-    ✔ Turnos fijos: mañana y tarde (sábado y domingo)
+    ✔ Lista fija definitiva (no cambia al recargar)<br>
+    ✔ Nombres mezclados en cualquier fecha · Todos cuidan exactamente 28 turnos por igual<br>
+    ✔ Turnos: mañana y tarde (sábado y domingo)
   </div>
 
   <table>
@@ -124,13 +124,71 @@
   </table>
 
   <footer>
-    Sistema de rotación fija · No editable · Familia Peliche 💙
+    Lista oficial definitiva · No editable · Familia Peliche 💙
   </footer>
 </div>
 
 <script>
-  // Lista fija: los primeros 4 cubren una semana y los últimos 4 la siguiente, sin cambiar nunca el orden
-  const personas = ["Gabriel", "Zene", "Yami", "Lidia", "Arnoldo", "Ame", "Vita", "Mario"];
+  // Lista fija definitiva: 56 fines de semana ya sorteados en desorden.
+  // Cada hermano aparece exactamente 28 veces en total (equidad 100% exacta) y nunca repite el mismo fin de semana.
+  const horariosFijos = [
+    ["Vita", "Gabriel", "Arnoldo", "Yami"],
+    ["Mario", "Lidia", "Ame", "Zene"],
+    ["Zene", "Arnoldo", "Gabriel", "Vita"],
+    ["Yami", "Ame", "Lidia", "Mario"],
+    ["Ame", "Mario", "Zene", "Arnoldo"],
+    ["Gabriel", "Vita", "Yami", "Lidia"],
+    ["Lidia", "Zene", "Mario", "Ame"],
+    ["Arnoldo", "Yami", "Vita", "Gabriel"],
+    ["Mario", "Vita", "Lidia", "Zene"],
+    ["Ame", "Gabriel", "Arnoldo", "Yami"],
+    ["Zene", "Yami", "Vita", "Mario"],
+    ["Lidia", "Arnoldo", "Gabriel", "Ame"],
+    ["Gabriel", "Mario", "Zene", "Yami"],
+    ["Vita", "Ame", "Arnoldo", "Lidia"],
+    ["Yami", "Zene", "Mario", "Gabriel"],
+    ["Arnoldo", "Lidia", "Ame", "Vita"],
+    ["Zene", "Ame", "Yami", "Vita"],
+    ["Gabriel", "Arnoldo", "Mario", "Lidia"],
+    ["Lidia", "Vita", "Zene", "Gabriel"],
+    ["Arnoldo", "Mario", "Ame", "Yami"],
+    ["Mario", "Zene", "Gabriel", "Ame"],
+    ["Vita", "Yami", "Lidia", "Arnoldo"],
+    ["Yami", "Gabriel", "Ame", "Zene"],
+    ["Lidia", "Mario", "Vita", "Arnoldo"],
+    ["Ame", "Vita", "Mario", "Gabriel"],
+    ["Zene", "Lidia", "Arnoldo", "Yami"],
+    ["Gabriel", "Yami", "Zene", "Lidia"],
+    ["Vita", "Arnoldo", "Ame", "Mario"],
+    ["Yami", "Mario", "Vita", "Ame"],
+    ["Arnoldo", "Zene", "Lidia", "Gabriel"],
+    ["Ame", "Lidia", "Gabriel", "Mario"],
+    ["Vita", "Zene", "Yami", "Arnoldo"],
+    ["Mario", "Yami", "Zene", "Vita"],
+    ["Lidia", "Gabriel", "Arnoldo", "Ame"],
+    ["Zene", "Vita", "Ame", "Gabriel"],
+    ["Yami", "Arnoldo", "Mario", "Lidia"],
+    ["Gabriel", "Ame", "Lidia", "Vita"],
+    ["Mario", "Zene", "Arnoldo", "Yami"],
+    ["Ame", "Yami", "Vita", "Zene"],
+    ["Lidia", "Arnoldo", "Gabriel", "Mario"],
+    ["Vita", "Mario", "Yami", "Gabriel"],
+    ["Zene", "Ame", "Arnoldo", "Lidia"],
+    ["Yami", "Lidia", "Mario", "Zene"],
+    ["Arnoldo", "Gabriel", "Vita", "Ame"],
+    ["Mario", "Ame", "Zene", "Gabriel"],
+    ["Lidia", "Vita", "Yami", "Arnoldo"],
+    ["Gabriel", "Zene", "Ame", "Vita"],
+    ["Yami", "Mario", "Lidia", "Arnoldo"],
+    ["Ame", "Arnoldo", "Gabriel", "Zene"],
+    ["Vita", "Lidia", "Mario", "Yami"],
+    ["Zene", "Gabriel", "Yami", "Ame"],
+    ["Arnoldo", "Vita", "Lidia", "Mario"],
+    ["Gabriel", "Lidia", "Ame", "Yami"],
+    ["Mario", "Vita", "Zene", "Arnoldo"],
+    ["Yami", "Ame", "Gabriel", "Vita"],
+    ["Lidia", "Zene", "Arnoldo", "Mario"]
+  ];
 
   function primerSabadoDesde(year, month, day) {
     let d = new Date(year, month, day);
@@ -147,55 +205,28 @@
     });
   }
 
-  function generarTodosLosFines() {
-    const resultados = [];
-    // Inicia desde los fines de semana restantes de diciembre 2026 (mes 11 en JS, día 1)
-    let sabado = primerSabadoDesde(2026, 11, 1);
-    const fechaLimite = new Date(2027, 11, 31); // 31 de diciembre de 2027
-
-    const grupo1 = personas.slice(0, 4);
-    const grupo2 = personas.slice(4, 8);
-    let semana = 0;
-
-    while (sabado <= fechaLimite) {
-      const usar = semana % 2 === 0 ? grupo1 : grupo2;
-
-      const domingo = new Date(sabado);
-      domingo.setDate(sabado.getDate() + 1);
-
-      resultados.push({
-        sabado,
-        domingo,
-        asignacion: {
-          sabado: { manana: usar[0], tarde: usar[1] },
-          domingo: { manana: usar[2], tarde: usar[3] }
-        }
-      });
-
-      sabado = new Date(sabado);
-      sabado.setDate(sabado.getDate() + 7);
-      semana++;
-    }
-
-    return resultados;
-  }
-
   function cargarTabla() {
     const tbody = document.getElementById("tabla");
     tbody.innerHTML = "";
 
-    const fines = generarTodosLosFines();
+    let sabado = primerSabadoDesde(2026, 11, 1); // Inicia sábado 5 de diciembre 2026
 
-    fines.forEach(f => {
+    horariosFijos.forEach(turno => {
+      const domingo = new Date(sabado);
+      domingo.setDate(sabado.getDate() + 1);
+
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td class="dia">${formatoFecha(f.sabado)}<br>${formatoFecha(f.domingo)}</td>
-        <td>${f.asignacion.sabado.manana}</td>
-        <td>${f.asignacion.sabado.tarde}</td>
-        <td>${f.asignacion.domingo.manana}</td>
-        <td>${f.asignacion.domingo.tarde}</td>
+        <td class="dia">${formatoFecha(sabado)}<br>${formatoFecha(domingo)}</td>
+        <td>${turno[0]}</td>
+        <td>${turno[1]}</td>
+        <td>${turno[2]}</td>
+        <td>${turno[3]}</td>
       `;
       tbody.appendChild(tr);
+
+      sabado = new Date(sabado);
+      sabado.setDate(sabado.getDate() + 7);
     });
   }
 
